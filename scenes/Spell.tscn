@@ -20,5 +20,29 @@ shape = SubResource("RectangleShape2D_u8psl")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1791939579]
 
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=498272375]
+scale = Vector2(2, 2)
+amount = 1000
+speed_scale = 64.0
+explosiveness = 1.0
+randomness = 1.0
+use_fixed_seed = true
+seed = 3208852383
+fixed_fps = 1000
+emission_shape = 1
+emission_sphere_radius = 32.72
+direction = Vector2(21321, 21213)
+spread = 180.0
+initial_velocity_max = 33.33
+angular_velocity_min = -720.0
+angular_velocity_max = -720.0
+damping_min = 47.778
+damping_max = 82.222
+angle_min = 15.5
+angle_max = 15.5
+color = Color(0.9825532, 0.231031, 0.9999996, 1)
+anim_speed_min = 81.07
+anim_speed_max = 81.07
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

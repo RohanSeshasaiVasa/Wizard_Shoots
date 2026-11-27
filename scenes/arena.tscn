@@ -2,8 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://budoagdh6prgk" path="res://scenes/wizard.tscn" id="1_wl4x5"]
 [ext_resource type="Texture2D" uid="uid://cgmpskcf3xu43" path="res://assets/tilesetPlains.png" id="2_wl4x5"]
-[ext_resource type="PackedScene" uid="uid://c4rwleb1e7eww" path="res://scenes/enemies.tscn" id="3_olpmc"]
+[ext_resource type="Script" uid="uid://cwfn3ybjn5nrr" path="res://scripts/wave_manager.gd" id="3_xdvfk"]
 [ext_resource type="Script" uid="uid://ckqa02pnhgxqa" path="res://scripts/spell_bar.gd" id="4_xdvfk"]
+[ext_resource type="Script" uid="uid://b16n7qye8u0mn" path="res://scripts/wave_label.gd" id="5_7ft05"]
+[ext_resource type="Script" uid="uid://ce0exd1phdnsv" path="res://scripts/containers.gd" id="6_4ag8t"]
+[ext_resource type="Texture2D" uid="uid://cjyo8gmv6tomj" path="res://assets/heart.png" id="7_dpxgc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_olpmc"]
 texture = ExtResource("2_wl4x5")
@@ -189,29 +192,37 @@ tile_set = SubResource("TileSet_giyli")
 [node name="Wizard" parent="." unique_id=1604906026 instance=ExtResource("1_wl4x5")]
 position = Vector2(528, 377)
 
-[node name="Enemies" parent="." unique_id=333910897 instance=ExtResource("3_olpmc")]
-position = Vector2(221, 375)
+[node name="WaveManager" type="Node2D" parent="." unique_id=198137585]
+script = ExtResource("3_xdvfk")
 
-[node name="Enemies2" parent="." unique_id=946981158 instance=ExtResource("3_olpmc")]
-position = Vector2(137, 167)
+[node name="SpawnPoints" type="Node2D" parent="WaveManager" unique_id=1599130678]
 
-[node name="Enemies3" parent="." unique_id=1021830924 instance=ExtResource("3_olpmc")]
-position = Vector2(895, 192)
+[node name="Marker2D" type="Marker2D" parent="WaveManager/SpawnPoints" unique_id=1156640302]
+position = Vector2(941, 399)
 
-[node name="Enemies4" parent="." unique_id=301969457 instance=ExtResource("3_olpmc")]
-position = Vector2(726, 463)
+[node name="Marker2D2" type="Marker2D" parent="WaveManager/SpawnPoints" unique_id=404516332]
+position = Vector2(1008, 570)
 
-[node name="Enemies5" parent="." unique_id=924320138 instance=ExtResource("3_olpmc")]
-position = Vector2(194, 520)
+[node name="Marker2D3" type="Marker2D" parent="WaveManager/SpawnPoints" unique_id=1070481654]
+position = Vector2(149, 556)
 
-[node name="Enemies6" parent="." unique_id=836978470 instance=ExtResource("3_olpmc")]
-position = Vector2(611, 137)
+[node name="Marker2D4" type="Marker2D" parent="WaveManager/SpawnPoints" unique_id=1892424403]
+position = Vector2(694, 164)
 
-[node name="Enemies7" parent="." unique_id=948376007 instance=ExtResource("3_olpmc")]
-position = Vector2(874, 412)
+[node name="Marker2D5" type="Marker2D" parent="WaveManager/SpawnPoints" unique_id=424359822]
+position = Vector2(1016, 177)
 
-[node name="Enemies8" parent="." unique_id=281566898 instance=ExtResource("3_olpmc")]
-position = Vector2(394, 196)
+[node name="Marker2D6" type="Marker2D" parent="WaveManager/SpawnPoints" unique_id=491296406]
+position = Vector2(216, 271)
+
+[node name="Marker2D7" type="Marker2D" parent="WaveManager/SpawnPoints" unique_id=1591751047]
+position = Vector2(587, 42)
+
+[node name="Marker2D8" type="Marker2D" parent="WaveManager/SpawnPoints" unique_id=1523213256]
+position = Vector2(1110, 37)
+
+[node name="Marker2D9" type="Marker2D" parent="WaveManager/SpawnPoints" unique_id=1583363195]
+position = Vector2(85, 45)
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1325983256]
 
@@ -231,10 +242,35 @@ script = ExtResource("4_xdvfk")
 [node name="KillButton" type="Button" parent="HUD/SpellBar" unique_id=762057401]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
+theme_override_constants/outline_size = 8
 text = "Insta Kill"
 
 [node name="FreezeButton" type="Button" parent="HUD/SpellBar" unique_id=1891174307]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
+theme_override_constants/outline_size = 8
 text = "Frost Bite
 "
+
+[node name="WaveLabel" type="Label" parent="HUD" unique_id=186055134]
+visible = false
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 40.0
+offset_bottom = 107.0
+grow_horizontal = 2
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 48
+text = "Wave 1"
+horizontal_alignment = 1
+script = ExtResource("5_7ft05")
+
+[node name="Containers" type="HBoxContainer" parent="HUD" unique_id=681630512]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("6_4ag8t")
+heart_texture = ExtResource("7_dpxgc")
+
+[connection signal="wave_cleared" from="WaveManager" to="HUD/SpellBar" method="unlock_spell"]
+[connection signal="wave_cleared" from="WaveManager" to="HUD/WaveLabel" method="_on_wave_manager_wave_cleared"]
+[connection signal="wave_started" from="WaveManager" to="HUD/WaveLabel" method="_on_wave_manager_wave_started"]

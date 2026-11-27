@@ -13,8 +13,13 @@ func _ready() -> void:
 		button.button_group = group
 		button.focus_mode = Control.FOCUS_NONE
 		button.toggled.connect(_on_spell_toggled.bind(SPELLS[i]))
+		button.disabled = i > GameState.checkpoint_wave
 	get_child(0).button_pressed = true
 	
 func _on_spell_toggled(toggled_on: bool, spell_name: String) -> void:
 	if toggled_on:
 		player.select_spell(spell_name)
+
+func unlock_spell(index:int) -> void:
+	if index < get_child_count():
+		get_child(index).disabled = false
