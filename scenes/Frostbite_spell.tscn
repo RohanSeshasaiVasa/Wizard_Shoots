@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://b2rtsuv6g5wwp"]
+
+[ext_resource type="Script" uid="uid://oiv5denjk10p" path="res://scripts/frostbite_spell.gd" id="1_cfclc"]
+[ext_resource type="Texture2D" uid="uid://dit4uwtvaqinx" path="res://assets/wand_spell_1.png" id="2_kporo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u8psl"]
+
+[node name="FrostBite" type="Area2D" unique_id=721523360]
+collision_mask = 3
+script = ExtResource("1_cfclc")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=781407157]
+position = Vector2(1, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_kporo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=921770417]
+scale = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_u8psl")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1791939579]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

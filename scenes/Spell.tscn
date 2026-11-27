@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bbp0y067xewi0"]
+
+[ext_resource type="Texture2D" uid="uid://dit4uwtvaqinx" path="res://assets/wand_spell_1.png" id="1_liwtx"]
+[ext_resource type="Script" uid="uid://b4ill6t5y4lch" path="res://scripts/spell.gd" id="1_u8psl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u8psl"]
+
+[node name="Spell" type="Area2D" unique_id=721523360]
+collision_mask = 3
+script = ExtResource("1_u8psl")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=781407157]
+position = Vector2(1, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_liwtx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=921770417]
+scale = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_u8psl")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1791939579]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

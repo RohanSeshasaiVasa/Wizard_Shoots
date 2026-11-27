@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://budoagdh6prgk"]
+
+[ext_resource type="Texture2D" uid="uid://bf1g3vj2w2ck6" path="res://assets/icon.svg" id="1_3jsmo"]
+[ext_resource type="Script" uid="uid://b4g2fle810rwo" path="res://scripts/wizard.gd" id="1_leome"]
+[ext_resource type="Texture2D" uid="uid://bt6a0aef2x0cd" path="res://assets/wand.png" id="3_j4iv4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bde3n"]
+size = Vector2(47, 50)
+
+[node name="Wizard" type="CharacterBody2D" unique_id=1604906026 groups=["player"]]
+script = ExtResource("1_leome")
+
+[node name="Wizard" type="Sprite2D" parent="." unique_id=1280015370]
+rotation = -1.5707964
+scale = Vector2(0.3671875, 0.3671875)
+texture = ExtResource("1_3jsmo")
+
+[node name="Wand" type="Sprite2D" parent="Wizard" unique_id=677758329]
+position = Vector2(-84.42552, -38.127666)
+rotation = -1.3502183
+texture = ExtResource("3_j4iv4")
+
+[node name="Marker2D" type="Marker2D" parent="Wizard/Wand" unique_id=1752206704]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1895317972]
+rotation = -1.5707964
+shape = SubResource("RectangleShape2D_bde3n")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1481799663]

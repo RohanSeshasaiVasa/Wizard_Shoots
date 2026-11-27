@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://c4rwleb1e7eww"]
+
+[ext_resource type="Script" uid="uid://cm1ilqqnxtsii" path="res://scripts/enemies.gd" id="1_q4yn1"]
+[ext_resource type="Texture2D" uid="uid://bf1g3vj2w2ck6" path="res://assets/icon.svg" id="1_y16gg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bde3n"]
+size = Vector2(24, 26)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_giyli"]
+
+[node name="Enemies" type="CharacterBody2D" unique_id=333910897 groups=["enemies"]]
+collision_layer = 3
+script = ExtResource("1_q4yn1")
+
+[node name="Enemy" type="Sprite2D" parent="." unique_id=963247704]
+scale = Vector2(0.178, 0.2)
+texture = ExtResource("1_y16gg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1217388443]
+shape = SubResource("RectangleShape2D_bde3n")
+
+[node name="HitBox" type="Area2D" parent="." unique_id=388397854]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=719019864]
+scale = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_giyli")
+
+[node name="Timer" type="Timer" parent="." unique_id=1417361478]
+
+[connection signal="body_entered" from="HitBox" to="." method="_on_hit_box_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_stun_timer_timeout"]

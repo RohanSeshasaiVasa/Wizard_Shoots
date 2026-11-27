@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://b1a4ww1rcgrgq"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=1011541685]
+
+[node name="Label" type="Label" parent="." unique_id=1783048417]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -11.5
+offset_right = 260.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Next wave is coming. You got to know about a new spell - Frostbind"
+horizontal_alignment = 1
