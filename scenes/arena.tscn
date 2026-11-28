@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://b16n7qye8u0mn" path="res://scripts/wave_label.gd" id="5_7ft05"]
 [ext_resource type="Script" uid="uid://ce0exd1phdnsv" path="res://scripts/containers.gd" id="6_4ag8t"]
 [ext_resource type="Texture2D" uid="uid://cjyo8gmv6tomj" path="res://assets/heart.png" id="7_dpxgc"]
+[ext_resource type="Script" uid="uid://cq5ypxha5p1p0" path="res://scripts/boss_bar.gd" id="8_oexds"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_olpmc"]
 texture = ExtResource("2_wl4x5")
@@ -224,6 +225,9 @@ position = Vector2(1110, 37)
 [node name="Marker2D9" type="Marker2D" parent="WaveManager/SpawnPoints" unique_id=1583363195]
 position = Vector2(85, 45)
 
+[node name="BossSpawn" type="Marker2D" parent="WaveManager" unique_id=701267720]
+position = Vector2(288, 171)
+
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1325983256]
 
 [node name="SpellBar" type="VBoxContainer" parent="HUD" unique_id=1985909569]
@@ -288,5 +292,18 @@ offset_bottom = 40.0
 script = ExtResource("6_4ag8t")
 heart_texture = ExtResource("7_dpxgc")
 
+[node name="BossBar" type="ProgressBar" parent="HUD" unique_id=1605970471]
+custom_minimum_size = Vector2(400, 20)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -2.0
+offset_top = 90.0
+offset_right = 2.0
+offset_bottom = 117.0
+grow_horizontal = 2
+script = ExtResource("8_oexds")
+
+[connection signal="victory" from="WaveManager" to="HUD/WaveLabel" method="_on_wave_manager_victory"]
 [connection signal="wave_cleared" from="WaveManager" to="HUD/WaveLabel" method="_on_wave_manager_wave_cleared"]
 [connection signal="wave_started" from="WaveManager" to="HUD/WaveLabel" method="_on_wave_manager_wave_started"]

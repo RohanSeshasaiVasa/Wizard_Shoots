@@ -7,9 +7,10 @@ const SPELLS = ["kill", "freeze", "fire", "shield"]
 @export var kill_bot_scene: PackedScene
 @export var frostbite_scene: PackedScene
 @export var fireball_scene: PackedScene
-@export var speed: float = 240.0
+@export var speed: float = 300.0
 @export var max_health: int = 10
-@export var invincible_time: float = 1.0
+@export var invincible_time: float = 1.5
+@export var shield_duration: float = 4.0
 
 var cooldowns = {"kill": 0.3, "freeze": 1.5, "fire": 4.0, "shield": 6.0}
 var cooldown_left = {"kill": 0.0, "freeze": 0.0, "fire": 0.0, "shield": 0.0}
@@ -19,6 +20,7 @@ var is_invincible: bool = false
 var is_dead: bool = false
 
 @onready var wand_tip = $Wizard/Wand/Marker2D
+@onready var shield: Area2D = $Shield
 
 func _ready() -> void:
 	health = max_health
@@ -57,7 +59,7 @@ func try_cast(index: int) -> void:
 				var aim_distance = wand_tip.global_position.distance_to(get_global_mouse_position())
 				fireball.max_distance = clamp(aim_distance, 80.0, 600.0)
 		"shield":
-			print("Shield")
+			shield.activate(shield_duration)
 	
 	cooldown_left[spell_name] = cooldowns[spell_name]
 
@@ -73,6 +75,8 @@ func shoot(spell_scene: PackedScene) -> Node2D:
 
 func take_damage(amount: int) -> void:
 	if is_invincible or is_dead:
+		return
+	if shield.is_active():
 		return
 	health -= amount
 	health_changed.emit(health, max_health)

@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://ckyve5xs2ra4v"]
+
+[ext_resource type="Texture2D" uid="uid://bf1g3vj2w2ck6" path="res://assets/icon.svg" id="1_dlmty"]
+[ext_resource type="Script" uid="uid://qiv2odhnirw5" path="res://scripts/boss.gd" id="1_neq0i"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dlmty"]
+radius = 186.52614
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_neq0i"]
+radius = 191.14915
+
+[node name="Boss" type="CharacterBody2D" unique_id=840876971]
+collision_layer = 2
+script = ExtResource("1_neq0i")
+walk_speed = 100.0
+charge_speed = 800.0
+bullets_per_ring = 32
+max_health = 1800.0
+contact_damage = 2
+stun_multiplier = 0.2
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=936014972]
+scale = Vector2(3, 3)
+texture = ExtResource("1_dlmty")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=572673652]
+shape = SubResource("CircleShape2D_dlmty")
+
+[node name="HitBox" type="Area2D" parent="." unique_id=2117324100]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=2002084581]
+shape = SubResource("CircleShape2D_neq0i")

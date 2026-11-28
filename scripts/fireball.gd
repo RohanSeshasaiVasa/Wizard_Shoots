@@ -10,6 +10,7 @@ var direction := Vector2.RIGHT
 var max_distance: float = 500.0
 var travelled: float = 0.0
 var exploded: bool = false
+var direct_hit: Node2D = null
 
 func _physics_process(delta: float) -> void:
 	var step = speed * delta
@@ -20,22 +21,24 @@ func _physics_process(delta: float) -> void:
 		
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("enemies"):
+		direct_hit = body
 		explode()
 		
 func explode() -> void:
 	if exploded:
 		return
 	exploded = true
-	
+
 	for enemy in get_tree().get_nodes_in_group("enemies"):
 		if enemy.is_dead:
 			continue
-		if global_position.distance_to(enemy.global_position) <= explosion_radius:
+		var in_blast = global_position.distance_to(enemy.global_position) <= explosion_radius
+		if in_blast or enemy == direct_hit:
 			enemy.apply_burn(burn_damage, burn_ticks)
 			enemy.take_damage(explosion_damage)
-			
-		spawn_explosion_effect()
-		queue_free()
+
+	spawn_explosion_effect()
+	queue_free()
 
 func spawn_explosion_effect() -> void:
 	var fx := Sprite2D.new()
