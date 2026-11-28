@@ -2,13 +2,19 @@
 
 [ext_resource type="Texture2D" uid="uid://bf1g3vj2w2ck6" path="res://assets/icon.svg" id="1_3jsmo"]
 [ext_resource type="Script" uid="uid://b4g2fle810rwo" path="res://scripts/wizard.gd" id="1_leome"]
+[ext_resource type="PackedScene" uid="uid://bbp0y067xewi0" path="res://scenes/Spell.tscn" id="2_8qlyk"]
+[ext_resource type="PackedScene" uid="uid://b2rtsuv6g5wwp" path="res://scenes/Frostbite_spell.tscn" id="3_4jkov"]
 [ext_resource type="Texture2D" uid="uid://bt6a0aef2x0cd" path="res://assets/wand.png" id="3_j4iv4"]
+[ext_resource type="PackedScene" uid="uid://usuy7f7xp4su" path="res://scenes/fireball.tscn" id="4_ba5mt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bde3n"]
 size = Vector2(47, 50)
 
 [node name="Wizard" type="CharacterBody2D" unique_id=1604906026 groups=["player"]]
 script = ExtResource("1_leome")
+kill_bot_scene = ExtResource("2_8qlyk")
+frostbite_scene = ExtResource("3_4jkov")
+fireball_scene = ExtResource("4_ba5mt")
 
 [node name="Wizard" type="Sprite2D" parent="." unique_id=1280015370]
 rotation = -1.5707964
@@ -27,3 +33,4 @@ rotation = -1.5707964
 shape = SubResource("RectangleShape2D_bde3n")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1481799663]
+zoom = Vector2(2, 2)

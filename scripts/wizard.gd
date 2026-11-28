@@ -2,17 +2,18 @@ extends CharacterBody2D
 
 signal health_changed(current: int, maximum: int)
 
-@export var max_health: int = 5
+const SPELLS = ["kill", "freeze", "fire", "shield"]
+
+@export var kill_bot_scene: PackedScene
+@export var frostbite_scene: PackedScene
+@export var fireball_scene: PackedScene
+@export var speed: float = 240.0
+@export var max_health: int = 10
 @export var invincible_time: float = 1.0
 
-const KILL_SPELL = preload("res://scenes/Spell.tscn")
-const FROST_BITE = preload("res://scenes/Frostbite_spell.tscn")
+var cooldowns = {"kill": 0.3, "freeze": 1.5, "fire": 4.0, "shield": 6.0}
+var cooldown_left = {"kill": 0.0, "freeze": 0.0, "fire": 0.0, "shield": 0.0}
 
-var speed = 240.0
-var can_cast = true
-var cast_cooldown = 0.3
-var current_spell = "kill"
-var is_casting = false
 var health: int
 var is_invincible: bool = false
 var is_dead: bool = false
@@ -21,7 +22,55 @@ var is_dead: bool = false
 
 func _ready() -> void:
 	health = max_health
+
+func _process(delta: float) -> void:
+	look_at(get_global_mouse_position())
 	
+	for spell_name in SPELLS:
+		cooldown_left[spell_name] = max(cooldown_left[spell_name] - delta, 0.0)
+	
+	for i in SPELLS.size():
+		if Input.is_action_pressed("cast_" + SPELLS[i]):
+			try_cast(i)
+			
+func _physics_process(_delta: float) -> void:
+	var move_dir = Vector2(Input.get_axis("move_left", "move_right"), Input.get_axis("move_up", "move_down"))
+	velocity = move_dir * speed
+	
+	move_and_slide()
+	
+func try_cast(index: int) -> void:
+	var spell_name: String = SPELLS[index]
+	if index >= GameState.spells_unlocked:
+		return
+	if cooldown_left[spell_name] > 0.0:
+		return
+		
+	match spell_name:
+		"kill":
+			shoot(kill_bot_scene)
+		"freeze":
+			shoot(frostbite_scene)
+		"fire":
+			var fireball = shoot(fireball_scene)
+			if fireball != null:
+				var aim_distance = wand_tip.global_position.distance_to(get_global_mouse_position())
+				fireball.max_distance = clamp(aim_distance, 80.0, 600.0)
+		"shield":
+			print("Shield")
+	
+	cooldown_left[spell_name] = cooldowns[spell_name]
+
+func shoot(spell_scene: PackedScene) -> Node2D:
+	if spell_scene == null:
+		push_warning("A spell scene slot is empty in the Wizard's Inspector.")
+	var spell = spell_scene.instantiate()
+	get_tree().current_scene.add_child(spell)
+	spell.global_position = wand_tip.global_position
+	spell.direction = (get_global_mouse_position() - wand_tip.global_position).normalized()
+	spell.rotation = spell.direction.angle()
+	return spell
+
 func take_damage(amount: int) -> void:
 	if is_invincible or is_dead:
 		return
@@ -39,44 +88,6 @@ func start_invincibility() -> void:
 	tween.tween_property(self, "modulate:a", 1.0, 0.1)
 	await get_tree().create_timer(invincible_time).timeout
 	is_invincible = false
-	
-func _process(_delta: float) -> void:
-	look_at(get_global_mouse_position())
-	if not Input.is_action_pressed("shoot"):
-		is_casting = false
-	if Input.is_action_pressed("shoot") and can_cast:
-		cast_spell()
-		
-func cast_spell() -> void:
-	can_cast = false
-	match current_spell:
-		"kill":
-			shoot(KILL_SPELL)
-		"freeze":
-			shoot(FROST_BITE)
-		"fire":
-			print("Fire not made yet")
-		"shield":
-			print("Shield not made yet")
-	await get_tree().create_timer(cast_cooldown).timeout
-	can_cast = true
-
-func shoot(spell_scene: PackedScene) -> void:
-	var spell = spell_scene.instantiate()
-	get_tree().current_scene.add_child(spell)
-	spell.global_position = wand_tip.global_position
-	spell.direction = (get_global_mouse_position() - wand_tip.global_position).normalized()
-	spell.rotation = spell.direction.angle()
-
-func _physics_process(_delta: float) -> void:
-	var move_dir = Vector2(Input.get_axis("move_left", "move_right"), Input.get_axis("move_up", "move_down"))
-
-	if move_dir != Vector2.ZERO:
-		velocity = speed * move_dir
-	else:
-		velocity = Vector2.ZERO
-		
-	move_and_slide()
 
 func die() -> void:
 	is_dead = true
@@ -85,11 +96,6 @@ func die() -> void:
 	set_physics_process(false)
 	$CollisionShape2D.set_deferred("disabled", true)
 	await get_tree().create_timer(1.0).timeout
+	if not is_inside_tree():
+		return
 	get_tree().reload_current_scene()
-
-func select_spell(spell_name: String) -> void:
-	current_spell = spell_name
-	
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("shoot"):
-		is_casting = true

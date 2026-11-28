@@ -25,7 +25,4 @@ shape = SubResource("RectangleShape2D_bde3n")
 scale = Vector2(2, 2)
 shape = SubResource("RectangleShape2D_giyli")
 
-[node name="Timer" type="Timer" parent="." unique_id=1417361478]
-
 [connection signal="body_entered" from="HitBox" to="." method="_on_hit_box_body_entered"]
-[connection signal="timeout" from="Timer" to="." method="_on_stun_timer_timeout"]

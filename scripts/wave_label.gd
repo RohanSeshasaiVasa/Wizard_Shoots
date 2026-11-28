@@ -1,5 +1,7 @@
 extends Label
 
+const NEW_SPELLS = ["", "Frostbite  [X]", "Fireball  [C]", "Shield  [V]"]
+
 func show_message(message: String) -> void:
 	text = message
 	show()
@@ -10,4 +12,5 @@ func _on_wave_manager_wave_started(wave_number: int) -> void:
 	show_message("Wave %d" % wave_number)
 
 func _on_wave_manager_wave_cleared(wave_number: int) -> void:
-	show_message("Wave cleared ! New Spell unlocked")
+	if wave_number < NEW_SPELLS.size():
+		show_message("New spell: " + NEW_SPELLS[wave_number])

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://drxv7ethrcyqu"]
+
+[ext_resource type="Script" uid="uid://re87acw56q35" path="res://scripts/enemy_bullet.gd" id="1_d2qol"]
+[ext_resource type="Texture2D" uid="uid://dit4uwtvaqinx" path="res://assets/wand_spell_1.png" id="2_qx7rs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_38r62"]
+size = Vector2(7, 7)
+
+[node name="EnemyBullet" type="Area2D" unique_id=31625488]
+collision_layer = 5
+script = ExtResource("1_d2qol")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1577813523]
+position = Vector2(1, 0)
+scale = Vector2(0.3265306, 0.33838382)
+texture = ExtResource("2_qx7rs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1320224959]
+position = Vector2(0.5, -0.5)
+shape = SubResource("RectangleShape2D_38r62")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=2093197152]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://usuy7f7xp4su"]
+
+[ext_resource type="Script" uid="uid://pixeh8ieui2g" path="res://scripts/fireball.gd" id="1_1gl40"]
+[ext_resource type="Texture2D" uid="uid://dit4uwtvaqinx" path="res://assets/wand_spell_1.png" id="1_3s14c"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gxhll"]
+size = Vector2(11, 11)
+
+[node name="FireBall" type="Area2D" unique_id=1618383303]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_1gl40")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=681158354]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_3s14c")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=845329583]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("RectangleShape2D_gxhll")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
