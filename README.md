@@ -10,20 +10,28 @@ At the end, there comes a boss fight. The boss never lost with anyone. The wizar
 
 ## Features:
 
-The wizard learns new spell from each wave
-Boss fight
-Top down
-Pixel art
+1. The wizard learns new spell from each wave
+2. Boss fight
+3. Top down
+4. Pixel art
 
 ## Controls:
 
-WASD - Movement
-Mouse - Aim
-Z - Kill Bolt
-X - Frostbite
-C - Fireball
-V - Shield
-R - Restart
+1. WASD - Movement
+2. Mouse - Aim
+3. Z - Kill Bolt
+4. X - Frostbite
+5. C - Fireball
+6. V - Shield
+7. R - Restart
+
+## How to play the game:
+
+1. Go to this link - [Game](https://vasarohan.itch.io/wizard-shoots)
+2. And click on play.
+3. Move your cursor to aim.
+4. Use the movement controls to move.
+5. Click Z to cast a spell. Remember to aim while casting.
 
 ## How I made it:
 Used Godot 4.7
