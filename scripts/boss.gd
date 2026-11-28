@@ -17,7 +17,7 @@ var charge_direction := Vector2.ZERO
 var has_summoned: bool = false
 
 @onready var hit_box: Area2D = $HitBox
-@onready var sprite: Sprite2D = $Sprite2D
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 func _ready() -> void:
 	super()
@@ -46,6 +46,7 @@ func _physics_process(delta: float) -> void:
 			if state_time_left <= 0:
 				enter_state(State.WALK, 2.5)
 	move_and_slide()
+	update_animation()
 			
 func enter_state(new_state: State, duration: float) -> void:
 	state = new_state

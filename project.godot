@@ -22,7 +22,6 @@ GameState="*uid://dmjqehqxyj13i"
 [display]
 
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
 
 [editor_plugins]
 
@@ -81,4 +80,5 @@ cast_shield={
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"

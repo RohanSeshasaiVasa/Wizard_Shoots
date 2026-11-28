@@ -12,6 +12,8 @@ var travelled: float = 0.0
 var exploded: bool = false
 var direct_hit: Node2D = null
 
+const EXPLOSION = preload("res://scenes/explosion.tscn")
+
 func _physics_process(delta: float) -> void:
 	var step = speed * delta
 	position += direction * step
@@ -41,14 +43,9 @@ func explode() -> void:
 	queue_free()
 
 func spawn_explosion_effect() -> void:
-	var fx := Sprite2D.new()
-	fx.texture = $Sprite2D.texture
-	fx.modulate = Color(1.0, 0.55, 0.1, 0.8)
+	var fx = EXPLOSION.instantiate()
 	get_tree().current_scene.add_child(fx)
 	fx.global_position = global_position
-	
-	var blast_scale = explosion_radius * 2.0 / fx.texture.get_width()
-	var tween = fx.create_tween().set_parallel(true)
-	tween.tween_property(fx, "scale", Vector2.ONE * blast_scale, 0.25)
-	tween.tween_property(fx, "modulate:a", 0.0, 0.35)
-	tween.chain().tween_callback(fx.queue_free)
+	var size = explosion_radius * 2.0 / 32.0
+	fx.scale = Vector2(size, size)
+	get_tree().call_group("camera", "shake", 10.0)

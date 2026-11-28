@@ -1,48 +1,78 @@
 [gd_scene format=3 uid="uid://bbp0y067xewi0"]
 
-[ext_resource type="Texture2D" uid="uid://dit4uwtvaqinx" path="res://assets/wand_spell_1.png" id="1_liwtx"]
 [ext_resource type="Script" uid="uid://b4ill6t5y4lch" path="res://scripts/spell.gd" id="1_u8psl"]
+[ext_resource type="Texture2D" uid="uid://bwsrr22v80bhu" path="res://assets/Pixelart Spells/PNG Files/Darkness Bolt.png" id="2_u8psl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u8psl"]
+atlas = ExtResource("2_u8psl")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cyeks"]
+atlas = ExtResource("2_u8psl")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wr6n8"]
+atlas = ExtResource("2_u8psl")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i54gr"]
+atlas = ExtResource("2_u8psl")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_scxux"]
+atlas = ExtResource("2_u8psl")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ndjkq"]
+atlas = ExtResource("2_u8psl")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_liwtx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u8psl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cyeks")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wr6n8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i54gr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_scxux")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ndjkq")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u8psl"]
+size = Vector2(100, 96)
 
 [node name="Spell" type="Area2D" unique_id=721523360]
 collision_mask = 3
 script = ExtResource("1_u8psl")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=781407157]
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=2105529587]
 position = Vector2(1, 0)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("1_liwtx")
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_liwtx")
+autoplay = "default"
+frame_progress = 0.98780084
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=921770417]
+position = Vector2(1, 0)
 scale = Vector2(0.5, 0.5)
 shape = SubResource("RectangleShape2D_u8psl")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1791939579]
-
-[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=498272375]
-scale = Vector2(2, 2)
-amount = 1000
-speed_scale = 64.0
-explosiveness = 1.0
-randomness = 1.0
-use_fixed_seed = true
-seed = 3208852383
-fixed_fps = 1000
-emission_shape = 1
-emission_sphere_radius = 32.72
-direction = Vector2(21321, 21213)
-spread = 180.0
-initial_velocity_max = 33.33
-angular_velocity_min = -720.0
-angular_velocity_max = -720.0
-damping_min = 47.778
-damping_max = 82.222
-angle_min = 15.5
-angle_max = 15.5
-color = Color(0.9825532, 0.231031, 0.9999996, 1)
-anim_speed_min = 81.07
-anim_speed_max = 81.07
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

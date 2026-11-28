@@ -19,14 +19,18 @@ var health: int
 var is_invincible: bool = false
 var is_dead: bool = false
 
-@onready var wand_tip = $Wizard/Wand/Marker2D
+@onready var anim: AnimatedSprite2D = $AnimatedSprite2D
+@onready var wand_pivot: Node2D = $WandPivot
+@onready var wand_tip = $WandPivot/Wand/WandTip
 @onready var shield: Area2D = $Shield
 
 func _ready() -> void:
 	health = max_health
 
 func _process(delta: float) -> void:
-	look_at(get_global_mouse_position())
+	var mouse = get_global_mouse_position()
+	wand_pivot.look_at(mouse)                      # only the staff aims
+	anim.flip_h = mouse.x < global_position.x      # face left or right
 	
 	for spell_name in SPELLS:
 		cooldown_left[spell_name] = max(cooldown_left[spell_name] - delta, 0.0)
@@ -40,6 +44,11 @@ func _physics_process(_delta: float) -> void:
 	velocity = move_dir * speed
 	
 	move_and_slide()
+	
+	if velocity.length() > 0:
+		anim.play("run")
+	else:
+		anim.play("idle")
 	
 func try_cast(index: int) -> void:
 	var spell_name: String = SPELLS[index]

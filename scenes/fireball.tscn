@@ -1,22 +1,73 @@
 [gd_scene format=3 uid="uid://usuy7f7xp4su"]
 
 [ext_resource type="Script" uid="uid://pixeh8ieui2g" path="res://scripts/fireball.gd" id="1_1gl40"]
-[ext_resource type="Texture2D" uid="uid://dit4uwtvaqinx" path="res://assets/wand_spell_1.png" id="1_3s14c"]
+[ext_resource type="Texture2D" uid="uid://oveqg1276s8s" path="res://assets/Pixelart Spells/PNG Files/Fireball.png" id="2_1gl40"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1gl40"]
+atlas = ExtResource("2_1gl40")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cb14k"]
+atlas = ExtResource("2_1gl40")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7kba2"]
+atlas = ExtResource("2_1gl40")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_43lgj"]
+atlas = ExtResource("2_1gl40")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vqoxj"]
+atlas = ExtResource("2_1gl40")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_86oub"]
+atlas = ExtResource("2_1gl40")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bde3n"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1gl40")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cb14k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7kba2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_43lgj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vqoxj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_86oub")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gxhll"]
-size = Vector2(11, 11)
+size = Vector2(50, 41)
 
 [node name="FireBall" type="Area2D" unique_id=1618383303]
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("1_1gl40")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=681158354]
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("1_3s14c")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=309127938]
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_bde3n")
+frame_progress = 0.7909682
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=845329583]
-position = Vector2(-0.5, -0.5)
+position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_gxhll")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

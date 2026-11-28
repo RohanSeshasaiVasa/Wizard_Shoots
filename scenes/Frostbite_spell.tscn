@@ -1,19 +1,58 @@
 [gd_scene format=3 uid="uid://b2rtsuv6g5wwp"]
 
 [ext_resource type="Script" uid="uid://oiv5denjk10p" path="res://scripts/frostbite_spell.gd" id="1_cfclc"]
-[ext_resource type="Texture2D" uid="uid://dit4uwtvaqinx" path="res://assets/wand_spell_1.png" id="2_kporo"]
+[ext_resource type="Texture2D" uid="uid://bqpj5hc78tdnd" path="res://assets/Pixelart Spells/PNG Files/Ice Lance.png" id="2_cfclc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cfclc"]
+atlas = ExtResource("2_cfclc")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kporo"]
+atlas = ExtResource("2_cfclc")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_521il"]
+atlas = ExtResource("2_cfclc")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ohk7"]
+atlas = ExtResource("2_cfclc")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bde3n"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cfclc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kporo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_521il")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ohk7")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u8psl"]
+size = Vector2(124, 38)
 
 [node name="FrostBite" type="Area2D" unique_id=721523360]
 collision_mask = 3
 script = ExtResource("1_cfclc")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=781407157]
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_kporo")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1120595437]
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_bde3n")
+frame_progress = 0.740677
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=921770417]
+position = Vector2(-2, -1.5)
 scale = Vector2(0.5, 0.5)
 shape = SubResource("RectangleShape2D_u8psl")
 

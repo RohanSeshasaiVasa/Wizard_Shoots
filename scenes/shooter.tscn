@@ -1,18 +1,64 @@
 [gd_scene format=3 uid="uid://c5k07o6opgtwv"]
 
 [ext_resource type="Script" uid="uid://bw6j46mmoo7gb" path="res://scripts/shooter.gd" id="1_gt117"]
-[ext_resource type="Texture2D" uid="uid://bf1g3vj2w2ck6" path="res://assets/icon.svg" id="2_1e8ai"]
+[ext_resource type="Texture2D" uid="uid://c40p3lxo5501l" path="res://assets/0x72_DungeonTilesetII_v1.7/frames/orc_shaman_idle_anim_f0.png" id="2_qut8p"]
+[ext_resource type="Texture2D" uid="uid://cgw16mdk7cfil" path="res://assets/0x72_DungeonTilesetII_v1.7/frames/orc_shaman_idle_anim_f1.png" id="3_q4fik"]
+[ext_resource type="Texture2D" uid="uid://1nh8kc7ad0dt" path="res://assets/0x72_DungeonTilesetII_v1.7/frames/orc_shaman_idle_anim_f2.png" id="4_32q6q"]
+[ext_resource type="Texture2D" uid="uid://tuh6al8j2yiv" path="res://assets/0x72_DungeonTilesetII_v1.7/frames/orc_shaman_idle_anim_f3.png" id="5_8mxsl"]
+[ext_resource type="Texture2D" uid="uid://bhw165t50kqyj" path="res://assets/0x72_DungeonTilesetII_v1.7/frames/orc_shaman_run_anim_f0.png" id="6_cgnek"]
+[ext_resource type="Texture2D" uid="uid://bsey1f8wkt1rr" path="res://assets/0x72_DungeonTilesetII_v1.7/frames/orc_shaman_run_anim_f1.png" id="7_6yn3d"]
+[ext_resource type="Texture2D" uid="uid://bsvtw33um1b16" path="res://assets/0x72_DungeonTilesetII_v1.7/frames/orc_shaman_run_anim_f2.png" id="8_gpxed"]
+[ext_resource type="Texture2D" uid="uid://c6e8a3omjerrn" path="res://assets/0x72_DungeonTilesetII_v1.7/frames/orc_shaman_run_anim_f3.png" id="9_s8vns"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bde3n"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_qut8p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_q4fik")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_32q6q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_8mxsl")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_cgnek")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_6yn3d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_gpxed")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_s8vns")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 8.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1e8ai"]
-size = Vector2(62, 62)
+size = Vector2(34, 48)
 
 [node name="Shooter" type="CharacterBody2D" unique_id=837820885 groups=["enemies"]]
 collision_layer = 3
 script = ExtResource("1_gt117")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1692861694]
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_1e8ai")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=157800286]
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_bde3n")
+animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=607976017]
+position = Vector2(4, 12)
 shape = SubResource("RectangleShape2D_1e8ai")

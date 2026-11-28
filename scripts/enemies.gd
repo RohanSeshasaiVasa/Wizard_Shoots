@@ -15,6 +15,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity = Vector2.ZERO
 	move_and_slide()
+	update_animation()
 	
 	for body in hit_box.get_overlapping_bodies():
 		if body.is_in_group("player"):
