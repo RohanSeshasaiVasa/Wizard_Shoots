@@ -67,7 +67,7 @@ stun_multiplier = 0.2
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_bde3n")
 animation = &"run"
-frame_progress = 0.35957906
+frame_progress = 0.21700887
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=572673652]
 shape = SubResource("CircleShape2D_dlmty")
